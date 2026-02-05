@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hangman Welcome</title>
+<link rel="stylesheet" href="HangMan.css">
+<style>
+    body {
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: linear-gradient(135deg, #1d2671, #c33764);
+        min-height: 100vh;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #welcomePage {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 80vh;
+        text-align: center;
+        padding: 40px 60px;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        max-width: 800px;
+        width: 95%;
+        background: #ffffff; /* solid white background */
+        animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .gameName {
+        font-size: 48px;
+        color: #ff416c;
+        letter-spacing: 2px;
+        margin-bottom: 30px;
+        font-weight: bold;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .sentence-pair {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+    .sentence-pair p {
+        font-size: 20px;
+        color: #222;
+        margin: 0;
+        line-height: 1.6;
+    }
+
+    .sentence-pair .highlight {
+        font-weight: bold;
+        color: #0072ff;
+    }
+
+    #welcomePage .restartBtn {
+        margin-top: 30px;
+        padding: 15px 50px;
+        font-size: 20px;
+        font-weight: bold;
+        color: #fff;
+        background: linear-gradient(135deg, #1d2671, #c33764);
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        transition: all 0.3s ease;
+    }
+
+    #welcomePage .restartBtn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+    }
+
+    @media (max-width: 600px) {
+        #welcomePage {
+            padding: 30px 20px;
+        }
+        .gameName {
+            font-size: 36px;
+        }
+        .sentence-pair p {
+            font-size: 18px;
+        }
+        #welcomePage .restartBtn {
+            padding: 12px 35px;
+            font-size: 18px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container" id="welcomePage">
+    <div class="gameName"> Welcome to Hangman </div>
+
+    <div class="sentence-pair">
+        <p class="highlight">This game is designed for German learners!</p>
+        <p class="highlight">Dieses Spiel ist für Deutschlernende gedacht!</p>
+    </div>
+
+    <div class="sentence-pair">
+        <p>Practice your <strong>German spelling</strong> and recap German words at the same time.</p>
+        <p>Üben Sie Ihre <strong>Deutsche Rechtschreibung</strong> und wiederholen Sie gleichzeitig deutsche Wörter.</p>
+    </div>
+
+    <button class="restartBtn" id="startBtn">Start Game / Spiel Starten</button>
+</div>
+
+<script>
+    const startBtn = document.getElementById("startBtn");
+    startBtn.addEventListener("click", function() {
+        window.location.href = "hangman.html";
+    });
+</script>
+
+</body>
+</html>

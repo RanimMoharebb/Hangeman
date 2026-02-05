@@ -1,0 +1,316 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: linear-gradient(135deg, #1d2671, #c33764);
+    min-height: 100vh;
+    margin: 0;
+    color: #333;
+}
+.container {
+    margin: 50px auto;
+    width: 1100px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+.gameInfo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.gameInfo .gameName {
+    font-size: 32px;
+    font-weight: bold;
+    color: #c33764;
+    letter-spacing: 2px;
+}
+
+.gameInfo .category {
+    font-size: 18px;
+}
+
+.gameInfo .category span {
+    color: #e91e63;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+hr {
+    margin: 20px 0;
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #ccc, transparent);
+}
+.row {
+    display: flex;
+    gap: 20px;
+}
+.hangmanDraw {
+    flex: 1;
+    background: #f4f6fb;
+    border-radius: 12px;
+    padding: 20px;
+    height: 340px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}
+.hangmanDraw .theDraw {
+    width: 60px;
+    height: 280px;
+    border-bottom: 4px solid #222;
+    position: relative;
+    margin: auto;
+    display: none;
+}
+.hangmanDraw .theStand {
+    display: none;
+}
+.hangmanDraw .theStand:before {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background-color: #222;
+    height: 100%;
+    left: 50%;
+    margin-left: -2px;
+}
+.hangmanDraw .theHang {
+    display: none;
+}
+.hangmanDraw .theHang:before {
+    content: '';
+    position: absolute;
+    height: 4px;
+    background-color: #222;
+    width: 100px;
+    left: 30px;
+    top: 15px;
+}
+.hangmanDraw .theHang:after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background-color: #222;
+    height: 30px;
+    left: 130px;
+    top: 15px;
+}
+.hangmanDraw .theRope {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    position: absolute;
+    left: 95px;
+    top: 45px;
+    border: 4px dashed #222;
+    display: none;
+}
+.hangmanDraw .theMan .head {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 4px solid #222;
+    position: absolute;
+    left: 105px;
+    top: 55px;
+    display: none;
+}
+.hangmanDraw .theMan .body {
+    position: absolute;
+    background-color: #222;
+    width: 4px;
+    height: 110px;
+    top: 105px;
+    left: 128px;
+    display: none;
+}
+.hangmanDraw .theMan .hands {
+    display: none;
+}
+.hangmanDraw .theMan .hands:before,
+.hangmanDraw .theMan .hands:after {
+    content: '';
+    width: 50px;
+    position: absolute;
+    height: 4px;
+    background-color: #222;
+    top: 140px;
+}
+.hangmanDraw .theMan .hands:before {
+    left: 82px;
+    transform: rotate(30deg);
+}
+.hangmanDraw .theMan .hands:after {
+    left: 128px;
+    transform: rotate(-30deg);
+}
+.hangmanDraw .theMan .legs {
+    display: none;
+}
+.hangmanDraw .theMan .legs:before,
+.hangmanDraw .theMan .legs:after {
+    content: '';
+    width: 50px;
+    position: absolute;
+    height: 4px;
+    background-color: #222;
+    top: 225px;
+}
+.hangmanDraw .theMan .legs:before {
+    left: 82px;
+    transform: rotate(-30deg);
+}
+.hangmanDraw .theMan .legs:after {
+    left: 128px;
+    transform: rotate(30deg);
+}
+
+
+.hangmanDraw.Wrong1 .theDraw { display: block; }
+.hangmanDraw.Wrong2 .theStand { display: block; }
+.hangmanDraw.Wrong3 .theHang { display: block; }
+.hangmanDraw.Wrong4 .theRope { display: block; }
+.hangmanDraw.Wrong5 .head { display: block; }
+.hangmanDraw.Wrong6 .body { display: block; }
+.hangmanDraw.Wrong7 .hands { display: block; }
+.hangmanDraw.Wrong8 .legs { display: block; }
+
+
+.letters {
+    flex: 1;
+    padding: 15px;
+    text-align: center;
+}
+.letters.finshed {
+    pointer-events: none;
+}
+.letters .letterBox {
+    width: 55px;
+    height: 55px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: #fff;
+    font-size: 22px;
+    margin: 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+.letters .letterBox:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+}
+
+.letters .letterBox.clicked {
+    background: #aaa;
+    opacity: 0.4;
+    pointer-events: none;
+    transform: scale(0.9);
+}
+.lettersGuess {
+    margin: 20px auto;
+    background-color: #f9f9f9;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 104px;
+    border-radius: 12px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}
+.lettersGuess span {
+    width: 60px;
+    height: 60px;
+    font-size: 26px;
+    margin: 0 6px;
+    text-align: center;
+    line-height: 60px;
+    text-transform: uppercase;
+    font-weight: bold;
+    background-color: #fff;
+    border-bottom: 4px solid #c33764;
+    border-radius: 8px;
+    transition: .3s;
+}
+.lettersGuess span.withSpace {
+    background: none;
+    border-bottom: none;
+    position: relative;
+}
+.lettersGuess span.withSpace:before {
+    content: '';
+    width: 20px;
+    height: 4px;
+    background-color: #222;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    color: white;
+    padding: 40px 60px;
+    font-size: 26px;
+    font-weight: bold;
+    border-radius: 20px;
+    z-index: 1000;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    animation: pop 0.5s ease;
+}
+@keyframes pop {
+    0% {
+        transform: translate(-50%, -50%) scale(0.7);
+        opacity: 0;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+.restartBtn {
+    margin-top: 25px;
+    padding: 12px 35px;
+    font-size: 18px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+
+    background: white;
+    color: #ff416c;
+
+    transition: all 0.3s ease;
+}
+.restartBtn:hover {
+    background: #ffe3ea;
+    transform: scale(1.05);
+}
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    
+    background: linear-gradient(135deg, #8135de, #ff4b2b);
+    color: white;
+    padding: 40px 60px;
+    font-size: 26px;
+    font-weight: bold;
+    border-radius: 20px;
+    z-index: 1000;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    animation: pop 0.5s ease;
+}
